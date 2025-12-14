@@ -10,6 +10,8 @@
 #define DHTPIN 4     
 #define DHTTYPE DHT22   
 
+const bool fahrenheit = false; //If set to true -> Will display temperature in fahrenheit
+
 DHT dht(DHTPIN, DHTTYPE);
 
 void setup() {
@@ -35,6 +37,13 @@ void loop() {
   Serial.print(F("Humidity: "));
   Serial.print(h);
   Serial.print(F("%  Temperature: "));
+
+  if (fahrenheit == false){
   Serial.print(t);
   Serial.println(F("°C "));
+  }
+  else if (fahrenheit == true){
+  Serial.print(t*9.0/5.0+32.0);
+  Serial.println(F("°F "));
+  }
 }
